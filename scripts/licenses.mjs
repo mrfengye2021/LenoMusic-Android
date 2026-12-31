@@ -1,12 +1,11 @@
 #!/usr/bin/env node
-// 第三方开源许可清单：生成 src/utils/thirdPartyLicenses.generated.ts
+// 第三方开源许可清单：生成 build/licenses/thirdPartyLicenses.generated.ts
 //
 // 用法：
 //   npm run licenses      采集 JS 与 Android，重写生成物
 //   npm run licenses:js   只校验 JS 侧，不改动生成物
 //
 // 覆盖范围：打进产物的 JS 包（Metro sourcemap）与 Android release 运行时闭包（Gradle）。
-// iOS 的 CocoaPods 闭包尚未覆盖，需要 macOS 环境。
 //
 // 上游没随包分发许可文本时，由 scripts/licenseOverrides.json 人工补录；
 // 两处都找不到就让生成失败，宁可挡住构建也不发布只有标识、没有条款的清单。
@@ -27,8 +26,8 @@ const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(scriptDir, '..');
 const outFile = join(
     repoRoot,
-    'src',
-    'utils',
+    'build',
+    'licenses',
     'thirdPartyLicenses.generated.ts',
 );
 const workDir = join(repoRoot, 'tmp', 'licenses-scan');
@@ -285,9 +284,8 @@ const bodiesSource = bodies
     .join('\n');
 
 const content = `// 由 scripts/licenses.mjs 生成，请勿手改（依赖变动后重跑一次脚本）
-// 来源：Android 与 iOS 两个 release bundle 的 sourcemap 并集（即真正打进产物的 JS 包）、
+// 来源：Android release bundle 的 sourcemap（即真正打进产物的 JS 包）、
 // :app 的 Android release 运行时依赖闭包，以及仓库内 vendored 的 C/C++
-// 尚未覆盖 iOS 的 CocoaPods 闭包
 /** 组件来自哪条分发链路 */
 export type LicensePlatform = 'js' | 'android' | 'native';
 
@@ -322,7 +320,8 @@ ${entriesSource}
 ];
 `;
 
+mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, content, 'utf8');
 console.log(
-    `✓ JS ${count('js')} 个 / Android ${count('android')} 个 / 原生 ${count('native')} 个 / ${bodies.length} 份条款本体 → src/utils/thirdPartyLicenses.generated.ts`,
+    `✓ JS ${count('js')} 个 / Android ${count('android')} 个 / 原生 ${count('native')} 个 / ${bodies.length} 份条款本体 → build/licenses/thirdPartyLicenses.generated.ts`,
 );

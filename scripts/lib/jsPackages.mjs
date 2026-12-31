@@ -8,8 +8,8 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 
-/** 两个平台各打一次：Platform.select 与 .android/.ios 后缀会让模块图不同 */
-const PLATFORMS = ['android', 'ios'];
+/** 当前项目只发布 Android；按 Android bundle 的模块图采集依赖 */
+const PLATFORMS = ['android'];
 
 /**
  * 从一份 sourcemap 里取出所有来自 node_modules 的包

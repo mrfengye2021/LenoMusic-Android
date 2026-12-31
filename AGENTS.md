@@ -1,13 +1,13 @@
 # LenoMusic-Android 开发规则
 
-本文件是 AI 代理（Claude Code、Codex、Copilot 等）与贡献者共用的唯一规则源。`CLAUDE.md`、`.github/copilot-instructions.md` 只指向这里，不另写规则。
+本文件是 AI 代理与贡献者共用的唯一规则源。
 
 ## 项目背景
 
 - **插件化音乐播放器**：插件（JS 模块）提供音源 / 歌词 / 榜单等，原生负责播放。
 - 技术栈：React Native 0.88 **New Architecture** + React 19。bare 工程，原生目录手动维护，JS 打包与开发服务器走 Expo CLI（`expo export:embed` / `expo start`），**不做 Expo 托管 / CNG**，但可按需把成熟的 `expo-*` 模块当第三方库用（经 `expo-modules-core` 集成）。自研 Audio SDK（Media3/ExoPlayer）负责播放，Kotlin 代码在 `android/app/src/main/java/fun/upup/musicfree/audio/`，架构是 curr+next 两槽 pull 模型：JS 持权威队列，原生零业务，音源经 `resolveSource` 惰性拉取。仓库只保留 Android 原生工程，iOS 工程已移除。
 - 本仓库是旧版 `MusicFreeLegacy` 的完全重写。旧版只作功能参照，不照抄实现。
-- `docs/` 是维护者的本地资料，不在仓库里（已 gitignore）。找不到就不要找，以本文件和代码为准。
+- `docs/` 存放项目文档；维护者的本地资料放在 `.imgs/` 或 `docs/local/`（已 gitignore），不入库。
 
 ## 工作方式
 
@@ -71,12 +71,12 @@
 
 ## 文案与 i18n
 
-- 动 i18n（加文案、命 key、选 namespace、用 `t()` / `<Trans>`）前先读 `.agents/skills/i18n-conventions/SKILL.md`。
+- 动 i18n（加文案、命 key、选 namespace、用 `t()` / `<Trans>`）前先读 [`docs/i18n-conventions.md`](./docs/i18n-conventions.md)。
 - 文案要简略，弹窗正文一两句说清后果，不罗列实现细节。三语（zh-CN / zh-TW / en-US）同步。
 
 ## Changelog
 
-根目录 `changelog.md`，Keep a Changelog + 语义化版本，每个版本先中文小节、后英文小节，两边条目一一对应。英文可选：正式版缺英文时发版只提示，英文界面的更新弹窗回退显示中文。除「开发者」外，各小节的条目都会显示在 App 的更新弹窗里，读者是普通用户，在手机和电脑上逐条扫读。
+更新日志位于 [`docs/changelog.md`](./docs/changelog.md)，Keep a Changelog + 语义化版本，每个版本先中文小节、后英文小节，两边条目一一对应。英文可选：正式版缺英文时发版只提示，英文界面的更新弹窗回退显示中文。除「开发者」外，各小节的条目都会显示在 App 的更新弹窗里，读者是普通用户，在手机和电脑上逐条扫读。
 
 - **小节**：中文 `### 新增 / 变更 / 修复 / 移除 / 安全 / 弃用 / 破坏性变更 / 开发者`，英文 `### Added / Changed / Fixed / Removed / Security / Deprecated / Breaking Changes / Developers`。发布脚本按标题区分语言，并给弹窗里的每条加类型前缀：新增 →【新增】、变更 →【优化】、修复 →【修复】，英文为 `[New]` / `[Improved]` / `[Fixed]`；写成别的标题会被漏掉或不带前缀。条目里不要自己写【】。
 - **用户条目**：沿用 0.x 版本更新日志的口吻（`git log -p -- release/version.json` 可以看到全部旧版），像作者本人在说话，朴素口语，一条只说一件事：
@@ -93,5 +93,5 @@
 
 ## 代码审查
 
-- 审查按 `.github/agents/code-review.agent.md` 进行（Claude Code / Codex 直接读这个文件当审查说明）。
+- 审查按 [`docs/code-review.md`](./docs/code-review.md) 进行。
 - 结构与命名先自己按上面的规则做完再提审；改契约、类型或模块划分时，在审查请求里写明要查「分解」（每个声明是否放对业务域）和「命名」。

@@ -15,7 +15,6 @@ import type { ScanSettingsParams } from '@/pages/scanSettings';
 import type { SearchInListParams } from '@/pages/searchInList';
 import type { SettingsParams } from '@/pages/settings';
 import type { ThemeEditorParams } from '@/pages/themeEditor';
-import type { TopListDetailParams } from '@/pages/topListDetail';
 
 /** 生产路由注册表：新增路由 = 在此加一行 + 建对应屏；带参路由的参数类型由对应页 own、在此 import 组装（经下方全局增强供 useNavigation 类型） */
 type RootStackParamList = {
@@ -36,9 +35,6 @@ type RootStackParamList = {
     MusicSelection: MusicSelectionParams;
     PluginAlbumDetail: PluginAlbumDetailParams;
     PluginPlaylistDetail: PluginPlaylistDetailParams;
-    TopList: undefined;
-    TopListDetail: TopListDetailParams;
-    RecommendPlaylists: undefined;
     ArtistDetail: ArtistDetailParams;
     SearchInList: SearchInListParams;
     BackupRestore: undefined;

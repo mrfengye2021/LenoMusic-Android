@@ -62,8 +62,8 @@ android/audiofx/dev-jniLibs/
 # 本地 git worktree
 .worktrees/
 
-# 项目内部文档与视觉稿（仅本地保留，不上传远端）
-/docs/
+# 本地文档草稿（正式文档在 docs/，本地资料不入库）
+/docs/local/
 
 # 本地截图与设计参考
 /.imgs/
