@@ -1,11 +1,11 @@
-# MusicFree 开发规则
+# LenoMusic-Android 开发规则
 
 本文件是 AI 代理（Claude Code、Codex、Copilot 等）与贡献者共用的唯一规则源。`CLAUDE.md`、`.github/copilot-instructions.md` 只指向这里，不另写规则。
 
 ## 项目背景
 
 - **插件化音乐播放器**：插件（JS 模块）提供音源 / 歌词 / 榜单等，原生负责播放。
-- 技术栈：React Native 0.88 **New Architecture** + React 19。bare 工程，原生目录手动维护，JS 打包与开发服务器走 Expo CLI（`expo export:embed` / `expo start`），**不做 Expo 托管 / CNG**，但可按需把成熟的 `expo-*` 模块当第三方库用（经 `expo-modules-core` 集成）。自研 Audio SDK（Media3/ExoPlayer）负责播放，Kotlin 代码在 `android/app/src/main/java/fun/upup/musicfree/audio/`，架构是 curr+next 两槽 pull 模型：JS 持权威队列，原生零业务，音源经 `resolveSource` 惰性拉取。
+- 技术栈：React Native 0.88 **New Architecture** + React 19。bare 工程，原生目录手动维护，JS 打包与开发服务器走 Expo CLI（`expo export:embed` / `expo start`），**不做 Expo 托管 / CNG**，但可按需把成熟的 `expo-*` 模块当第三方库用（经 `expo-modules-core` 集成）。自研 Audio SDK（Media3/ExoPlayer）负责播放，Kotlin 代码在 `android/app/src/main/java/fun/upup/musicfree/audio/`，架构是 curr+next 两槽 pull 模型：JS 持权威队列，原生零业务，音源经 `resolveSource` 惰性拉取。仓库只保留 Android 原生工程，iOS 工程已移除。
 - 本仓库是旧版 `MusicFreeLegacy` 的完全重写。旧版只作功能参照，不照抄实现。
 - `docs/` 是维护者的本地资料，不在仓库里（已 gitignore）。找不到就不要找，以本文件和代码为准。
 
@@ -26,7 +26,7 @@
 - `core/` 模块之间**只允许 `import type`**，运行时依赖经 `app/container.ts` 构造注入。模块形态 = class（构造注入）+ `provideX` 装配 + `export let x`，禁「先建空对象、后补注入」。UX 只从 `core/<mod>/index.ts` 引用，禁 deep import。
 - `native/` 是**纯桥**：契约只放 `native/specs/`；副作用（toast / 写 config / 重试）与日志上移到 `core`。
 - `infra/` = 有副作用但领域无关的机制（平台能力、存储、日志、时钟）；`utils/` = 确定性纯计算。litmus：抽掉业务概念还成立 → infra，蒸发 → core。`components/`、`i18n/` 禁碰 `native/infra`。
-- `pluginRuntime/` = 插件隔离运行时（手机与桌面共用）：运行时里的前导，加上宿主侧管坑位、加载、调用和故障的运行时池，是独立产物：不依赖 `src/` 其余目录，外部只可引用 `protocol.ts`、`wire.ts` 和宿主侧的运行时池 `host/`；桌面仓库用的是拷过去的一份，改完提交后在那边跑 `node scripts/sync-plugin-runtime.mjs <本仓库路径>`；有自己的 tsconfig，用 `npm run build-plugin-runtime` 打包，插件能看到的一切由 `contract/` 的用例锁定。手机上由 `cpp/plugin-runtime/`（线程、看门狗、消息通道，不含业务）承载，平台相关的部分只经 `Platform.h`（安卓在 `jni/` 与 `pluginrt/`，iOS 在 `ios/MusicFree/pluginRuntime/`）；网络规则安卓、iOS、桌面同一套，改一端要同步另外两端。
+- `pluginRuntime/` = 插件隔离运行时（手机与桌面共用）：运行时里的前导，加上宿主侧管坑位、加载、调用和故障的运行时池，是独立产物：不依赖 `src/` 其余目录，外部只可引用 `protocol.ts`、`wire.ts` 和宿主侧的运行时池 `host/`；桌面仓库用的是拷过去的一份，改完提交后在那边跑 `node scripts/sync-plugin-runtime.mjs <本仓库路径>`；有自己的 tsconfig，用 `npm run build-plugin-runtime` 打包，插件能看到的一切由 `contract/` 的用例锁定。Android 侧由 `cpp/plugin-runtime/`（线程、看门狗、消息通道，不含业务）承载，平台相关的部分只经 `Platform.h`（实现位于 `jni/` 与 `pluginrt/`）。
 - UI 只用语义 token，禁硬编码色值 / 尺寸；全局 `allowFontScaling={false}`。server state 用 TanStack Query，client state 用 Jotai。
 
 **这东西该放哪：**
@@ -58,9 +58,9 @@
 
 - 原生包名 / namespace = `fun.upup.musicfree`，Android applicationId = `com.lenomusic.android`（与上游 MusicFree 并存安装）。Kotlin `package` 里 `fun` 是关键字，必须加反引号：`` package `fun`.upup.musicfree ``。最低支持 Android 10（minSdk 29）。
 - release 签名在 `android/keystore.properties`，含密码，**不读取不打印**。
-- 原生工程（settings.gradle / Podfile / MainApplication）手动维护 + expo-modules autolinking，不照抄旧版 Expo 托管配置。
-- JS 打包必须走 Expo CLI（Android `react { bundleCommand = "export:embed" }`、iOS `ios/bundle-with-expo.sh`）：expo 运行时依赖的 polyfill（如 `ReadableStream`）只在 Expo CLI 里注入，`react-native bundle` 打出的包会缺。不要改回，也不要在 metro.config 里手补。本地调试先 `npm start`，再另开终端 `npm run android` / `npm run ios`。新增 iOS `.h` / `.mm` 要加进 `project.pbxproj` 的 target。
-- 自研 C++ 在 `cpp/`；安卓的 app 级 CMake 在 `android/app/src/main/jni/`，其中 `OnLoad.cpp`、`CMakeLists.txt` 照抄 React Native 默认模板再注册自己的 C++ TurboModule，升级 React Native 时要对照新版更新。插件运行时的字节码不入库：安卓由 Gradle 任务 `buildPluginRuntime` 生成进 assets，iOS 由 Xcode 构建阶段（`ios/build-plugin-runtime.sh`）生成进 App 包。首次构建前要 `git submodule update --init --recursive`。
+- 原生工程（settings.gradle / MainApplication）手动维护 + expo-modules autolinking，不照抄旧版 Expo 托管配置。
+- JS 打包必须走 Expo CLI（Android `react { bundleCommand = "export:embed" }`）：expo 运行时依赖的 polyfill（如 `ReadableStream`）只在 Expo CLI 里注入，`react-native bundle` 打出的包会缺。不要改回，也不要在 metro.config 里手补。本地调试先 `npm start`，再另开终端 `npm run android`。
+- 自研 C++ 在 `cpp/`；安卓的 app 级 CMake 在 `android/app/src/main/jni/`，其中 `OnLoad.cpp`、`CMakeLists.txt` 照抄 React Native 默认模板再注册自己的 C++ TurboModule，升级 React Native 时要对照新版更新。插件运行时的字节码不入库，由 Gradle 任务 `buildPluginRuntime` 生成进 assets。首次构建前要 `git submodule update --init --recursive`。
 - 改了构建、打包或目录约定时，同步更新本文件。
 
 ## 插件

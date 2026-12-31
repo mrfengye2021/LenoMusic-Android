@@ -5,7 +5,6 @@
   "license": "AGPL-3.0-only",
   "scripts": {
     "android": "react-native run-android --no-packager",
-    "ios": "react-native run-ios --no-packager",
     "lint": "eslint .",
     "depcruise": "depcruise src",
     "typecheck": "tsc --noEmit && tsc -p src/pluginRuntime",
@@ -82,7 +81,6 @@
     "@expo/metro-config": "~58.0.24",
     "@react-native-community/cli": "20.2.0",
     "@react-native-community/cli-platform-android": "20.2.0",
-    "@react-native-community/cli-platform-ios": "20.2.0",
     "@react-native/babel-preset": "0.88.1",
     "@react-native/eslint-config": "0.88.1",
     "@react-native/jest-preset": "0.88.1",
@@ -118,16 +116,6 @@
     "jsSrcsDir": "src/native/specs",
     "android": {
       "javaPackageName": "fun.upup.musicfree.specs"
-    },
-    "ios": {
-      "modulesProvider": {
-        "NativeAudioEngine": "NativeAudioEngine",
-        "NativeAudioTags": "NativeAudioTags",
-        "NativeSharedStorage": "NativeSharedStorage",
-        "NativeSystem": "NativeSystem",
-        "NativeTimer": "NativeTimer",
-        "PluginRuntime": "PluginRuntimeProvider"
-      }
     }
   }
 }

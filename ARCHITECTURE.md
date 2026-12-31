@@ -5,7 +5,7 @@
 ## 1. 技术栈与运行边界
 
 - **UI**：React Native 0.88（New Architecture）+ React 19，bare 工程，原生工程目录由仓库手动维护，不使用 Expo 托管（CNG）。
-- **JS 构建**：Metro 负责开发服务器，Expo CLI 负责打包（Android 使用 `expo export:embed`，iOS 使用 `ios/bundle-with-expo.sh`）。expo 运行时依赖的 polyfill 只在 Expo CLI 中注入，不能用 `react-native bundle` 替代。
+- **JS 构建**：Metro 负责开发服务器，Expo CLI 负责打包（Android 使用 `expo export:embed`）。expo 运行时依赖的 polyfill 只在 Expo CLI 中注入，不能用 `react-native bundle` 替代。
 - **Android 原生**：Kotlin + Media3 / ExoPlayer，使用 NDK 27 与 CMake 3.31 编译 C++ 模块。最低 Android 10（API 29），targetSdk 36。
 - **包名**：applicationId 为 `com.lenomusic.android`；Kotlin 包名 / namespace 沿用上游的 `fun.upup.musicfree`，以便与上游版本并存安装。
 - **类型与状态**：TypeScript；客户端状态用 Jotai，服务端状态用 TanStack Query，持久化用 MMKV 与 `core/config` 封装的配置。
@@ -171,9 +171,8 @@ Player.replaceQueueAndPlay / play
 - **C++**：
   - `cpp/plugin-runtime/`：线程、看门狗、消息通道与运行时宿主；平台相关代码通过 `Platform.h` 隔离。
   - `cpp/taglib-engine/`：基于 TagLib 的音频标签引擎，TagLib 作为 Git 子模块引入。
-- **代码生成**：`package.json` 的 `codegenConfig` 配置 Android / iOS 的 TurboModule provider；修改原生接口后需重新生成与构建。
-- **iOS**：`ios/` 保留上游工程与 Xcode 配置，当前测试与发布重点是 Android；修改 iOS 原生文件时要同步 `project.pbxproj`。
-- **插件运行时产物**：Android 由 Gradle 的 `buildPluginRuntime` 任务通过 `scripts/build-plugin-runtime.mjs` 生成，iOS 由 Xcode 构建阶段生成；字节码产物不入库。
+- **代码生成**：`package.json` 的 `codegenConfig` 配置 Android 的 TurboModule 桥接；修改原生接口后需重新生成与构建。
+- **插件运行时产物**：由 Gradle 的 `buildPluginRuntime` 任务通过 `scripts/build-plugin-runtime.mjs` 生成；字节码产物不入库。
 
 ## 8. 测试与质量门
 

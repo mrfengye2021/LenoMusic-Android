@@ -4,5 +4,5 @@
  */
 export const officialLinks = {
     /** Issue 区：报问题的去处 */
-    issues: 'https://github.com/cheng8214/LenoMusic-Android/issues',
+    issues: 'https://github.com/mrfengye2021/LenoMusic-Android/issues',
 } as const;

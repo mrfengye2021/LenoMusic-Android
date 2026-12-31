@@ -1,6 +1,6 @@
 # 构建说明
 
-本文说明如何从源码构建 LenoMusic-Android。当前主要交付目标是 **Android**；iOS 工程沿自上游，不在本文的验证范围内。
+本文说明如何从源码构建 LenoMusic-Android。本项目仅提供 Android 构建目标。
 
 ## 1. 环境要求
 

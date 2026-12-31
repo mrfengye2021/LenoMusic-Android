@@ -26,6 +26,7 @@
 
 ### 修复
 
+- 修复关于页「提交问题」打开错误 GitHub 仓库的问题
 - 修复从歌单搜索结果移除歌曲后，该歌曲仍显示在结果里的问题
 - 修复批量下载更高音质时，已有歌曲可能被换成更低音质的问题
 - 修复暂停时调整均衡器或音效，继续播放后听到的效果和设置不符的问题
@@ -39,6 +40,7 @@
 
 ### 开发者
 
+- 仓库移除 iOS 原生工程、Gemfile、iOS 专用构建配置与脚本，当前仅支持 Android 构建
 - 插件改在独立于 App 的 JS 运行时里执行，无法访问 App 的全局变量、Metro 和原生模块。已安装的插件最多分在 4 个运行时里，共用一个运行时的插件仍会共享全局对象。`WebSocket`、`alert` 等不再提供。
 - 新增 `Buffer`、`musicfree/storage` 和 `process.ensurePluginInitialized`。存储按插件独立，值为字符串。新增的 `storage.session` 用于临时存储，实例重建时保留，更新插件或重启 App 后清空。
 - Cookie 按插件独立保存，带过期时间的 Cookie 跨重启保留。升级后，原来自动保存的 Cookie 会重新获取，用户变量里填写的 Cookie 不受影响。
@@ -70,6 +72,7 @@
 
 ### Fixed
 
+- The About page's feedback link opened the wrong GitHub repository
 - A removed song could remain visible in a playlist's search results
 - Batch downloads at a higher quality could replace an existing song with a lower-quality file
 - Playback could resume with the wrong EQ or effects after changes made while paused
@@ -83,6 +86,7 @@
 
 ### Developers
 
+- Removed the iOS native project, Gemfile and iOS-only build configuration; the repository now targets Android only
 - Plugins now run in JS runtimes separate from the app, without access to app globals, Metro or native modules. Installed plugins share up to four runtimes. Plugins in the same runtime still share a global object. `WebSocket`, `alert` and several other globals are no longer available.
 - Plugins now have access to `Buffer`, `musicfree/storage` and `process.ensurePluginInitialized`. Each plugin has its own storage, with string values. The new `storage.session` keeps temporary data across instance resets and clears it when the plugin is updated or the app restarts.
 - Each plugin has its own cookie jar. Cookies with an expiration date survive app restarts. Previously saved cookies are fetched again after the upgrade. Cookies entered in user variables are unaffected.
