@@ -1,0 +1,33 @@
+LenoMusic-Android
+=================
+
+LenoMusic-Android is a fork of MusicFree.
+
+Upstream project:
+  MusicFree
+  https://github.com/maotoumao/MusicFree
+  Copyright (C) maotoumao and MusicFree contributors
+  Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only).
+  See LICENSE for the full license text.
+
+LenoMusic name, icon and branding:
+  LenoMusic
+  https://github.com/cheng8214/LenoMusic
+  Copyright (C) cheng8214 and LenoMusic contributors
+  Licensed under the Apache License 2.0.
+  The fork's launcher icon, splash artwork and share poster are derived from
+  LenoMusic's macOS application assets.
+
+Third-party components:
+  This application includes third-party libraries. Run
+  `npm run licenses` for the generated notices. TagLib and other native
+  dependencies keep their own licenses, which are shipped with their source
+  trees.
+
+Changes from upstream MusicFree:
+  - Android applicationId changed to com.lenomusic.android.
+  - Minimum Android version raised to Android 10 (API 29).
+  - Launcher icon, splash screen, in-app icon and share poster replaced.
+  - Display name changed to LenoMusic.
+  - App update checks now point at release/version.json in the LenoMusic-Android
+    repository instead of the MusicFree release feed.

@@ -1,0 +1,9 @@
+{
+  "name": "LenoMusic",
+  "displayName": "LenoMusic",
+  "plugins": [
+    "expo-image",
+    "expo-sharing",
+    "expo-splash-screen"
+  ]
+}

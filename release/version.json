@@ -1,0 +1,34 @@
+{
+  "version": "1.3.0",
+  "changeLog": [
+    "【新增】支持导入 QQ 音乐歌单",
+    "【新增】没匹配到音源的歌保留在歌单并置灰",
+    "【新增】通知栏歌词按钮显示「歌词」两个字",
+    "【新增】设置里显示备份目录和最近备份路径",
+    "【新增】支持长按复制下载和备份路径",
+    "【变更】默认下载目录改为 Music/LenoMusic",
+    "【变更】默认音乐缓存上限改为 1G",
+    "【变更】备份保存到应用 files/backup 目录，去掉 WebDAV 入口",
+    "【变更】关于页移除项目链接与开源条款",
+    "【修复】锁屏播放时播放控制偶尔闪烁的问题",
+    "【修复】备份与恢复不好用的问题",
+    "【修复】音源失效时本地下载歌曲不显示本地封面的问题"
+  ],
+  "changeLogEn": [
+    "[New] Import QQ Music playlists",
+    "[New] Keep unmatched songs in the playlist, grayed out",
+    "[New] The notification lyric button now reads “歌词”",
+    "[New] Show the backup folder and latest backup path in Settings",
+    "[New] Long press download or backup paths to copy them",
+    "[Changed] Default download folder is now Music/LenoMusic",
+    "[Changed] Default music cache limit is now 1 GB",
+    "[Changed] Backups go to the app’s files/backup folder; WebDAV removed",
+    "[Changed] Removed project links and open-source terms from About",
+    "[Fixed] Playback controls could flicker on the lock screen",
+    "[Fixed] Backup and restore could be unusable",
+    "[Fixed] Local downloaded songs could fail to show their local cover"
+  ],
+  "download": [
+    "https://github.com/cheng8214/LenoMusic-Android/releases/latest"
+  ]
+}
